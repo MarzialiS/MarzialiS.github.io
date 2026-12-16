@@ -12,36 +12,32 @@ author_profile: true
 
 
 
-<h2 id="conference-talks" class="talk-section"><i class="fas fa-microphone"></i> Conference talks <span
-    class="talk-count">{{ conf_talks.size }}</span></h2>
-{% assign conf_by_year = conf_talks | group_by_exp: "t", "t.date | date: '%Y'" %}
-<div class="timeline">
-  {% for year in conf_by_year %}
-  <div class="tl-year">{{ year.name }}</div>
-  {% for post in year.items %}
-  <div class="tl-item">
-    <div class="tl-date">{{ post.date | date: "%B %-d" }}</div>
-    <div class="tl-title">{{ post.title }}</div>
-    <div class="tl-venue">{{ post.venue }}</div>
-    <div class="tl-loc"><i class="fas fa-location-dot"></i> {{ post.location }}</div>
-  </div>
-  {% endfor %}
-  {% endfor %}
-</div>
+<h2 id="conference-talks" class="talk-section"><i class="fas fa-microphone"></i> Conference talks <span {% assign
+    conf_by_year=conf_talks | group_by_exp: "t" , "t.date | date: '%Y'" %} <div class="timeline">
+    {% for year in conf_by_year %}
+    <div class="tl-year">{{ year.name }}</div>
+    {% for post in year.items %}
+    <div class="tl-item">
+      <div class="tl-date">{{ post.date | date: "%B %-d" }}</div>
+      <div class="tl-title">{{ post.title }}</div>
+      <div class="tl-venue">{{ post.venue }}</div>
+      <div class="tl-loc"><i class="fas fa-location-dot"></i> {{ post.location }}</div>
+    </div>
+    {% endfor %}
+    {% endfor %}
+    </div>
 
-<h2 id="seminar-talks" class="talk-section"><i class="fas fa-chalkboard-user"></i> Seminar talks <span
-    class="talk-count">{{ sem_talks.size }}</span></h2>
-{% assign sem_by_year = sem_talks | group_by_exp: "t", "t.date | date: '%Y'" %}
-<div class="timeline">
-  {% for year in sem_by_year %}
-  <div class="tl-year">{{ year.name }}</div>
-  {% for post in year.items %}
-  <div class="tl-item">
-    <div class="tl-date">{{ post.date | date: "%B %-d" }}</div>
-    <div class="tl-title">{{ post.title }}</div>
-    <div class="tl-venue">{{ post.venue }}</div>
-    <div class="tl-loc"><i class="fas fa-location-dot"></i> {{ post.location }}</div>
-  </div>
-  {% endfor %}
-  {% endfor %}
-</div>
+    <h2 id="seminar-talks" class="talk-section"><i class="fas fa-chalkboard-user"></i> Seminar talks <span {% assign
+        sem_by_year=sem_talks | group_by_exp: "t" , "t.date | date: '%Y'" %} <div class="timeline">
+        {% for year in sem_by_year %}
+        <div class="tl-year">{{ year.name }}</div>
+        {% for post in year.items %}
+        <div class="tl-item">
+          <div class="tl-date">{{ post.date | date: "%B %-d" }}</div>
+          <div class="tl-title">{{ post.title }}</div>
+          <div class="tl-venue">{{ post.venue }}</div>
+          <div class="tl-loc"><i class="fas fa-location-dot"></i> {{ post.location }}</div>
+        </div>
+        {% endfor %}
+        {% endfor %}
+        </div>
