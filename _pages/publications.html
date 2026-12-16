@@ -5,26 +5,31 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
 {% include base_path %}
 
-<!-- Sezione 1: tutte le pubblicazioni tranne i preprint -->
-<h2>All publications</h2><hr />
-{% for post in site.publications reversed %}
-  {% if post.category == 'preprints' %}
-    {% continue %}
-  {% endif %}
-  {% include archive-single.html %}
-{% endfor %}
+<p class="page-intro">
+  From neural networks to tensors: my papers span algebraic geometry, discrete geometry and machine learning.
+  {% if site.author.googlescholar %}You can also find them on <a href="{{ site.author.googlescholar }}">Google
+    Scholar</a>.{% endif %}
+</p>
 
-<!-- Sezione 2: preprint (compare solo se ce n'e' almeno uno) -->
-{% assign preprints = site.publications | where: "category", "preprints" %}
-{% if preprints.size > 0 %}
-  <h2>Preprints</h2><hr />
-  {% for post in preprints reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign pubs_by_year = pubs | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for year in pubs_by_year %}
+<h2 class="year-heading">{{ year.name }}</h2>
+{% for post in year.items %}
+<div class="pub-card">
+  <div class="pub-title">
+    {% if post.paperurl %}<a href="{{ post.paperurl }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}
+  </div>
+  <div class="pub-authors">{{ post.authors | replace: "S. Marziali", "<strong>S. Marziali</strong>" }}</div>
+  <div class="pub-venue">{{ post.venue }}</div>
+  <div class="pub-meta">
+    {% if post.category == "preprints" %}<span class="tag tag--preprint">Preprint</span>{% endif %}
+    {% for t in post.topics %}<span class="tag">{{ t }}</span>{% endfor %}
+    {% if post.paperurl %}<a class="pub-btn" href="{{ post.paperurl }}"><i class="fas fa-file-lines"></i> Paper</a>{%
+    endif %}
+  </div>
+</div>
+{% endfor %}
+{% endfor %}

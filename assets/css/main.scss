@@ -65,3 +65,87 @@
   object-fit: cover;
   object-position: 32% 30%;
 }
+
+/* Stili comuni alle pagine interne */
+.page-intro {
+  font-size: 1.05em;
+  line-height: 1.6;
+  margin-bottom: 1.5em;
+}
+
+.tag {
+  display: inline-block;
+  font-size: .72em;
+  font-weight: 600;
+  padding: .15em .65em;
+  margin: 0 .35em .35em 0;
+  border-radius: 999px;
+  background: var(--global-border-color);
+  color: var(--global-text-color);
+}
+
+.tag--accent,
+.tag--preprint {
+  background: rgba(156, 74, 38, 0.12);
+  color: var(--global-base-color);
+}
+
+/* Publications */
+.year-heading {
+  color: var(--global-base-color);
+  border-bottom: 2px solid rgba(156, 74, 38, 0.2);
+  padding-bottom: .2em;
+  margin-top: 1.4em;
+}
+
+.pub-card {
+  padding: 1em 1.2em;
+  margin: .8em 0;
+  border: 1px solid var(--global-border-color);
+  border-left: 4px solid var(--global-base-color);
+  border-radius: 6px;
+}
+
+.pub-title {
+  font-weight: 700;
+  font-size: 1.02em;
+  line-height: 1.4;
+  margin-bottom: .3em;
+}
+
+.pub-title a,
+.pub-btn {
+  text-decoration: none !important;
+}
+
+.pub-authors {
+  font-size: .88em;
+}
+
+.pub-venue {
+  font-size: .85em;
+  font-style: italic;
+  color: var(--global-text-color-light);
+  margin-bottom: .5em;
+}
+
+.pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pub-btn {
+  margin-left: auto;
+  font-size: .8em;
+  font-weight: 600;
+  padding: .2em .8em;
+  border: 1px solid var(--global-base-color);
+  border-radius: 4px;
+  color: var(--global-base-color) !important;
+}
+
+.pub-btn:hover {
+  background: var(--global-base-color);
+  color: #fff !important;
+}
