@@ -150,3 +150,61 @@
   background: var(--global-base-color);
   color: #fff !important;
 }
+
+/* Riquadri con i numeri (usati in Talks e CV) */
+.glance { display: flex; flex-wrap: wrap; gap: .8em; margin: 1em 0 1.8em; }
+.glance > * {
+  flex: 1 1 8em;
+  text-align: center;
+  padding: .8em .5em;
+  border-radius: 6px;
+  text-decoration: none !important;
+  background: rgba(156, 74, 38, 0.06);
+  color: var(--global-text-color) !important;
+  font-size: .85em;
+}
+.glance span {
+  display: block;
+  font-size: 2em;
+  font-weight: 700;
+  color: var(--global-base-color);
+  line-height: 1.2;
+}
+
+/* Sezioni dei talk */
+.talk-section {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  margin-top: 1.8em;
+  padding-bottom: .3em;
+  border-bottom: 2px solid rgba(156, 74, 38, 0.2);
+  color: var(--global-base-color);
+}
+.talk-count {
+  font-size: .6em;
+  font-weight: 700;
+  padding: .1em .6em;
+  border-radius: 999px;
+  background: rgba(156, 74, 38, 0.12);
+}
+
+/* Timeline */
+.timeline { border-left: 3px solid rgba(156, 74, 38, 0.25); margin: .4em 0 0 .6em; padding-left: 1.4em; }
+.tl-year { position: relative; font-size: 1.3em; font-weight: 700; color: var(--global-base-color); margin: 1.2em 0 .4em; }
+.tl-year:before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: .4em;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--global-base-color);
+  border: 3px solid var(--global-bg-color);
+}
+.tl-item { margin: 0 0 1.1em; }
+.tl-date { font-size: .78em; color: var(--global-text-color-light); margin-bottom: .1em; }
+.tl-title { font-weight: 700; line-height: 1.35; }
+.tl-venue { font-size: .88em; }
+.tl-loc { font-size: .82em; color: var(--global-text-color-light); }

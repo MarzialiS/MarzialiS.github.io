@@ -5,35 +5,51 @@ permalink: /talks/
 author_profile: true
 ---
 
-{% if site.talkmap_link == true %}
-<p style="text-decoration:underline;">
-  <a href="/talkmap.html">See a map of all the places I've given a talk!</a>
+{% include base_path %}
+
+{% assign conf_talks = site.talks | where: "talk_type", "conference" | sort: "date" | reverse %}
+{% assign sem_talks = site.talks | where: "talk_type", "seminar" | sort: "date" | reverse %}
+
+<p class="page-intro">
+  I enjoy telling the story of tensors and networks to different audiences, from algebraic geometers to machine-learning
+  people.
 </p>
-{% endif %}
 
-<h2>Conference Talks</h2>
+<div class="glance">
+  <a href="#conference-talks"><span>{{ conf_talks.size }}</span>conference talks</a>
+  <a href="#seminar-talks"><span>{{ sem_talks.size }}</span>seminar talks</a>
+</div>
 
-{% assign invited_talks = site.talks | where: "talk_type", "conference" | sort: "date" | reverse %}
+<h2 id="conference-talks" class="talk-section"><i class="fas fa-microphone"></i> Conference talks <span
+    class="talk-count">{{ conf_talks.size }}</span></h2>
+{% assign conf_by_year = conf_talks | group_by_exp: "t", "t.date | date: '%Y'" %}
+<div class="timeline">
+  {% for year in conf_by_year %}
+  <div class="tl-year">{{ year.name }}</div>
+  {% for post in year.items %}
+  <div class="tl-item">
+    <div class="tl-date">{{ post.date | date: "%B %-d" }}</div>
+    <div class="tl-title">{{ post.title }}</div>
+    <div class="tl-venue">{{ post.venue }}</div>
+    <div class="tl-loc"><i class="fas fa-location-dot"></i> {{ post.location }}</div>
+  </div>
+  {% endfor %}
+  {% endfor %}
+</div>
 
-
-{% if invited_talks.size > 0 %}
-{% for post in invited_talks %}
-{% include archive-single-talk.html %}
-{% endfor %}
-{% else %}
-<p>No conference talks to display.</p>
-{% endif %}
-
-<hr />
-
-<h2>Seminar Talks</h2>
-
-{% assign conference_talks = site.talks | where: "talk_type", "seminar" | sort: "date" | reverse %}
-
-{% if conference_talks.size > 0 %}
-{% for post in conference_talks %}
-{% include archive-single-talk.html %}
-{% endfor %}
-{% else %}
-<p>No seminar talks to display.</p>
-{% endif %}
+<h2 id="seminar-talks" class="talk-section"><i class="fas fa-chalkboard-user"></i> Seminar talks <span
+    class="talk-count">{{ sem_talks.size }}</span></h2>
+{% assign sem_by_year = sem_talks | group_by_exp: "t", "t.date | date: '%Y'" %}
+<div class="timeline">
+  {% for year in sem_by_year %}
+  <div class="tl-year">{{ year.name }}</div>
+  {% for post in year.items %}
+  <div class="tl-item">
+    <div class="tl-date">{{ post.date | date: "%B %-d" }}</div>
+    <div class="tl-title">{{ post.title }}</div>
+    <div class="tl-venue">{{ post.venue }}</div>
+    <div class="tl-loc"><i class="fas fa-location-dot"></i> {{ post.location }}</div>
+  </div>
+  {% endfor %}
+  {% endfor %}
+</div>
