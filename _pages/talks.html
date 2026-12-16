@@ -10,15 +10,7 @@ author_profile: true
 {% assign conf_talks = site.talks | where: "talk_type", "conference" | sort: "date" | reverse %}
 {% assign sem_talks = site.talks | where: "talk_type", "seminar" | sort: "date" | reverse %}
 
-<p class="page-intro">
-  I enjoy telling the story of tensors and networks to different audiences, from algebraic geometers to machine-learning
-  people.
-</p>
 
-<div class="glance">
-  <a href="#conference-talks"><span>{{ conf_talks.size }}</span>conference talks</a>
-  <a href="#seminar-talks"><span>{{ sem_talks.size }}</span>seminar talks</a>
-</div>
 
 <h2 id="conference-talks" class="talk-section"><i class="fas fa-microphone"></i> Conference talks <span
     class="talk-count">{{ conf_talks.size }}</span></h2>
