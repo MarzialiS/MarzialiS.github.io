@@ -208,3 +208,29 @@
 .tl-title { font-weight: 700; line-height: 1.35; }
 .tl-venue { font-size: .88em; }
 .tl-loc { font-size: .82em; color: var(--global-text-color-light); }
+
+/* Teaching: schede in griglia */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17em, 1fr));
+  gap: 1em;
+  margin-top: 1em;
+}
+.info-card {
+  padding: 1em 1.1em;
+  border: 1px solid var(--global-border-color);
+  border-top: 4px solid var(--global-base-color);
+  border-radius: 6px;
+}
+.info-card .tag { margin-bottom: 0; }
+.info-card__title { font-weight: 700; line-height: 1.35; margin: .3em 0 .5em; }
+.info-card__line { font-size: .84em; margin-bottom: .25em; }
+.info-card__muted { color: var(--global-text-color-light); }
+
+/* Terra di Siena anche nel tema scuro */
+html[data-theme="dark"] {
+  --global-base-color        : #e0916a;
+  --global-link-color        : #e8a07c;
+  --global-link-color-hover  : #f3c2a6;
+  --global-link-color-visited: #d39a7d;
+}

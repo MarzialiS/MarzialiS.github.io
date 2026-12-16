@@ -7,6 +7,15 @@ author_profile: true
 
 {% include base_path %}
 
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+{% assign courses = site.teaching | sort: "date" | reverse %}
+<div class="card-grid">
+  {% for post in courses %}
+  <div class="info-card">
+    <span class="tag tag--accent">{{ post.type }}</span>
+    <div class="info-card__title">{{ post.title }}</div>
+    <div class="info-card__line"><i class="fas fa-building-columns"></i> {{ post.venue }}</div>
+    <div class="info-card__line info-card__muted"><i class="fas fa-calendar"></i> {{ post.content | strip_html | strip |
+      remove: "Period: " }}</div>
+  </div>
+  {% endfor %}
+</div>
